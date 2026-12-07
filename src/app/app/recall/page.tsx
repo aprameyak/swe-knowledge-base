@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button, EmptyState, Input, Panel, ProvenanceBadge } from "@/components/ui";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { formatRelativeDate } from "@/lib/utils";
 
 const SUGGESTIONS = [
@@ -57,6 +57,12 @@ export default function RecallPage() {
     }
   }
 
+  function clearSearch() {
+    setQuery("");
+    setActiveQuery("");
+    setResults(null);
+  }
+
   return (
     <div className="mx-auto max-w-3xl">
       <div className="mb-8">
@@ -77,11 +83,21 @@ export default function RecallPage() {
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-faint)]" />
           <Input
-            className="pl-10"
+            className="pl-10 pr-10"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="What experiences demonstrate ownership?"
           />
+          {query !== "" && (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={clearSearch}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[var(--ink-faint)] transition hover:bg-[var(--surface)] hover:text-[var(--ink)]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
         </div>
         <Button type="submit" disabled={loading || !query.trim()}>
           {loading ? "Searching…" : "Search"}
