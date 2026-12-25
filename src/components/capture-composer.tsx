@@ -72,6 +72,7 @@ export function CaptureComposer({
         onChange={(e) => setContent(e.target.value)}
         placeholder='e.g. "finally fixed the slow dashboard query today, moved aggregation into postgres and it went from around 8 seconds to 2"'
         className="min-h-[120px]"
+        maxLength={8000}
         onKeyDown={(e) => {
           if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
             e.preventDefault();
@@ -82,6 +83,7 @@ export function CaptureComposer({
       <div className="mt-3 flex items-center justify-between gap-3">
         <p className="text-xs text-[var(--ink-faint)]">
           Informal is fine. ⌘/Ctrl + Enter to save.
+          {content.length > 7500 && ` ${content.length}/8000`}
         </p>
         <Button onClick={() => void save()} disabled={!content.trim() || saving} size="sm">
           {saving ? (
