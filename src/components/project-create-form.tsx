@@ -47,6 +47,9 @@ export function ProjectCreateForm() {
   return (
     <Panel className="p-4">
       <form onSubmit={(e) => void submit(e)} className="space-y-3">
+        <p className="text-xs text-[var(--ink-muted)]">
+          Projects group related memories for resume and interview prep.
+        </p>
         <Input
           placeholder="Project or role name"
           value={name}
