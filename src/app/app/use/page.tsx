@@ -62,6 +62,7 @@ export default function UsePage() {
       if (nextFocus.trim()) params.set("q", nextFocus.trim());
       if (nextMode === "job" && nextJob.trim()) params.set("job", nextJob.trim());
       const res = await fetch(`/api/use?${params}`);
+      if (!res.ok) return alert("Could not load");
       const json = await res.json();
       setData(json);
     } finally {
