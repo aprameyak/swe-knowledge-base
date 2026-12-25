@@ -35,7 +35,7 @@ export function ReflectionCard({
   async function respond(status: "answered" | "skipped" | "dont_remember") {
     setBusy(true);
     try {
-      await fetch(`/api/reflections/${reflection.id}`, {
+      const res = await fetch(`/api/reflections/${reflection.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -43,6 +43,7 @@ export function ReflectionCard({
           answer: status === "answered" ? answer : undefined,
         }),
       });
+      if (!res.ok) return alert("Could not save response");
       onDone?.();
       router.refresh();
     } finally {

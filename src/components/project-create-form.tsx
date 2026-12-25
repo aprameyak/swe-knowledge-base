@@ -25,7 +25,7 @@ export function ProjectCreateForm() {
     if (!name.trim()) return;
     setBusy(true);
     try {
-      await fetch("/api/projects", {
+      const res = await fetch("/api/projects", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -34,6 +34,7 @@ export function ProjectCreateForm() {
           kind,
         }),
       });
+      if (!res.ok) return alert("Could not save project");
       setName("");
       setOrganization("");
       setOpen(false);
