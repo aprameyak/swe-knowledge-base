@@ -50,6 +50,7 @@ export default function RecallPage() {
     setLoading(true);
     try {
       const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`);
+      if (!res.ok) return alert("Search failed");
       const data = await res.json();
       setResults(data.results || []);
     } finally {
