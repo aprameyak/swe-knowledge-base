@@ -19,11 +19,12 @@ export function MemoryActions({
   async function save() {
     setBusy(true);
     try {
-      await fetch(`/api/memories/${memoryId}`, {
+      const res = await fetch(`/api/memories/${memoryId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ content: value }),
       });
+      if (!res.ok) return alert("Could not save memory");
       setEditing(false);
       router.refresh();
     } finally {
@@ -35,7 +36,8 @@ export function MemoryActions({
     if (!confirm("Delete this memory permanently?")) return;
     setBusy(true);
     try {
-      await fetch(`/api/memories/${memoryId}`, { method: "DELETE" });
+      const res = await fetch(`/api/memories/${memoryId}`, { method: "DELETE" });
+      if (!res.ok) return alert("Could not delete memory");
       router.push("/app");
       router.refresh();
     } finally {
