@@ -41,12 +41,21 @@ export default function RecallPage() {
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<Result[] | null>(null);
   const [activeQuery, setActiveQuery] = useState("");
+  const [kind, setKind] = useState<string | null>(null);
+
+  const kinds = [
+    ...new Set(results?.flatMap((r) => r.memory.extractions.map((e) => e.kind))),
+  ].sort();
+  const shown = kind
+    ? results?.filter((r) => r.memory.extractions.some((e) => e.kind === kind))
+    : results;
 
   async function run(q: string) {
     const trimmed = q.trim();
     if (!trimmed) return;
     setQuery(trimmed);
     setActiveQuery(trimmed);
+    setKind(null);
     setLoading(true);
     try {
       const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`);
@@ -61,6 +70,7 @@ export default function RecallPage() {
   function clearSearch() {
     setQuery("");
     setActiveQuery("");
+    setKind(null);
     setResults(null);
   }
 
@@ -137,7 +147,26 @@ export default function RecallPage() {
               {results.length} grounded result{results.length === 1 ? "" : "s"}{" "}
               for “{activeQuery}”
             </p>
-            {results.map((r) => (
+            {kinds.length > 1 && (
+              <div className="flex flex-wrap gap-1.5">
+                {kinds.map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={kind === k}
+                    onClick={() => setKind(kind === k ? null : k)}
+                    className={`rounded-full px-3 py-1 text-xs capitalize ${
+                      kind === k
+                        ? "bg-[var(--accent)] text-white"
+                        : "bg-[var(--bg)] text-[var(--ink-muted)]"
+                    }`}
+                  >
+                    {k}
+                  </button>
+                ))}
+              </div>
+            )}
+            {shown?.map((r) => (
               <Panel key={r.memory.id} className="p-5">
                 <div className="flex items-start justify-between gap-3">
                   <Link
