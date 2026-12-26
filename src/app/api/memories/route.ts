@@ -14,7 +14,7 @@ export async function GET(req: Request) {
   try {
     const user = await requireUser();
     const { searchParams } = new URL(req.url);
-    const limit = Math.min(Number(searchParams.get("limit") || 40), 100);
+    const limit = Math.max(1, Math.min(Math.trunc(Number(searchParams.get("limit"))) || 40, 100));
     const memories = await prisma.memory.findMany({
       where: { userId: user.id },
       include: {
