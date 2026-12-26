@@ -42,6 +42,8 @@ Open http://localhost:3000 and sign in with the demo user from your `.env`, or c
 
 Other scripts: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run db:reset`.
 
+`npm test` runs `scripts/test-export.ts`, which checks the Markdown export, resume bullet and STAR draft against a sample note. It does not need a database.
+
 ## How it works
 
 - `src/lib/memories.ts` processes a new note: it calls `analyzeMemory` and `embedText` from `src/lib/ai.ts`, stores the extractions, skills, themes, and reflection questions, and links the note to similar notes by cosine similarity.
